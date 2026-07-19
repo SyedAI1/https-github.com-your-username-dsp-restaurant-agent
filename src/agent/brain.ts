@@ -15,6 +15,13 @@ const MAX_TOOL_ROUNDTRIPS = 5;
 const APOLOGY_REPLY =
   "Sorry, I'm having trouble connecting right now — let me get someone to help you.";
 
+// Best-effort detection of an upsell offer in the agent's own reply, so session.upsellOffered
+// (declared in Session) is actually maintained and can be fed back into the prompt as state —
+// the same pattern used for GUARD LAYER 1's orderSubmitted, but soft (UX guidance, not a
+// financial/duplicate-order safety guard).
+const UPSELL_OFFER_PATTERN =
+  /\b(want to add|would you like (a|some|to add)|can i (also )?get you|how about (a|some)|add (a|some) (drink|soda|side)|throw in (a|some))\b/i;
+
 export interface TurnOptions {
   voiceMode?: boolean;
   isRealCall?: boolean;
@@ -48,6 +55,7 @@ export async function runTurn(
     orderSubmitted: session.orderSubmitted,
     orderId: session.orderId,
     orderTotalCents: session.orderTotalCents,
+    upsellOffered: session.upsellOffered,
     isOpenNow: isOpen(tenant),
   });
 
@@ -74,6 +82,10 @@ export async function runTurn(
       { reason: "anthropic_api_error", stage: session.orderSubmitted ? "mid_order" : "pre_order" },
       ctx,
     );
+  }
+
+  if (!session.upsellOffered && UPSELL_OFFER_PATTERN.test(finalText)) {
+    session.upsellOffered = true;
   }
 
   session.history.push({ role: "assistant", content: finalText });

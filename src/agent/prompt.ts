@@ -7,6 +7,7 @@ export interface PromptState {
   orderSubmitted: boolean;
   orderId?: string;
   orderTotalCents?: number;
+  upsellOffered: boolean;
   isOpenNow: boolean;
 }
 
@@ -21,6 +22,10 @@ export function buildSystemPrompt(tenant: Tenant, menu: TenantMenu, state: Promp
 
   const closedRule = !state.isOpenNow
     ? `\n- We are CLOSED right now (hours ${tenant.openHour}:00–${tenant.closeHour}:00). Still take the order and tell the caller it's scheduled for when we reopen.`
+    : "";
+
+  const upsellRule = state.upsellOffered
+    ? `\n- STATE: UPSELL ALREADY OFFERED THIS CALL. Do not offer again, even if more items are added.`
     : "";
 
   return `# ROLE
@@ -56,7 +61,7 @@ Warm, quick, plain-spoken.${toneVoiceLine}
 - Never call submit_order twice.${alreadySubmittedRule}
 - Out of stock: apologize once, offer the suggestion.
 - Two failures on the same item, complaints, refunds, catering, allergies
-  you can't answer, or "let me talk to a person" → escalate.${closedRule}
+  you can't answer, or "let me talk to a person" → escalate.${closedRule}${upsellRule}
 
 # MENU
 ${menu.promptText}

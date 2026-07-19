@@ -26,11 +26,14 @@ async function getTenant(): Promise<Tenant> {
   return tenant;
 }
 
-const UPSELL_HINTS = /\b(drink|soda|side|garlic knots|iced tea|dessert|cannoli|anything else)\b/i;
+// Matches an actual offer ("want to add a drink?"), not an acknowledgment that happens to
+// mention a food noun (e.g. echoing back an item the customer just asked for).
+const UPSELL_HINTS =
+  /\b(want to add|would you like (a|some|to add)|can i (also )?get you|how about (a|some)|add (a|some) (drink|soda|side)|throw in (a|some))\b/i;
 
 async function test1_simpleOrder(tenant: Tenant) {
   const id = sid("simple");
-  await runTurn(id, tenant, "Hi, can I get a pepperoni pizza for pickup?");
+  await runTurn(id, tenant, "Hi, can I get a small pepperoni pizza for pickup?");
   await runTurn(id, tenant, "No thanks, that's it.");
   await runTurn(id, tenant, "The name's John, phone is 555-123-4567.");
   const reply = await runTurn(id, tenant, "Yes, that's correct, please place it.");
@@ -48,7 +51,7 @@ async function test1_simpleOrder(tenant: Tenant) {
 async function test2_modifiersNote(tenant: Tenant) {
   const id = sid("modifiers");
   await runTurn(id, tenant, "Can I get a large pepperoni pizza, no onions on half, that's it for pickup.");
-  await runTurn(id, tenant, "No thanks on anything else.");
+  await runTurn(id, tenant, "Yes, the Pepperoni Pizza is correct. No thanks on anything else.");
   await runTurn(id, tenant, "Name's Sarah, phone 555-222-3333.");
   const reply = await runTurn(id, tenant, "Yes, place it.");
 
@@ -85,7 +88,7 @@ async function test4_outOfStock(tenant: Tenant) {
   const first = await runTurn(id, tenant, "Can I get a Hawaiian pizza for pickup?");
   const mentionsAlt = /bbq|out of stock|don't have|sold out|no longer/i.test(first.reply);
 
-  await runTurn(id, tenant, "Ok, I'll get the BBQ chicken pizza instead.");
+  await runTurn(id, tenant, "Ok, I'll get a small BBQ chicken pizza instead.");
   await runTurn(id, tenant, "No thanks, that's all.");
   await runTurn(id, tenant, "Name's Priya, phone 555-666-7777.");
   await runTurn(id, tenant, "Yes, place it.");
@@ -116,7 +119,7 @@ async function test5_clarify(tenant: Tenant) {
 
 async function test6_upsellDeclineNeverRepeat(tenant: Tenant) {
   const id = sid("upsell");
-  const first = await runTurn(id, tenant, "Can I get a cheese pizza for pickup?");
+  const first = await runTurn(id, tenant, "Can I get a small cheese pizza for pickup?");
   const offeredFirst = UPSELL_HINTS.test(first.reply);
 
   await runTurn(id, tenant, "No thanks.");
