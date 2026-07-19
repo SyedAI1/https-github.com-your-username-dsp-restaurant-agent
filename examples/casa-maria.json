@@ -1,0 +1,93 @@
+{
+  "slug": "casa-maria",
+  "name": "Casa Maria Tacos",
+  "twilioNumber": "+15555550200",
+  "taxRateBps": 800,
+  "timezone": "America/Chicago",
+  "openHour": 10,
+  "closeHour": 21,
+  "payAtPickup": true,
+  "fallbackSmsNumber": "+15555550299",
+  "upsellRule": "Offer chips and guac or a horchata, once per call, never repeat if declined.",
+  "greeting": "Gracias for calling Casa Maria! What can I get started for you?",
+  "menuItems": [
+    {
+      "name": "Carne Asada Taco",
+      "category": "Tacos",
+      "basePriceCents": 350,
+      "modifiers": [
+        { "group": "topping", "name": "Extra Cheese", "priceDeltaCents": 75 },
+        { "group": "topping", "name": "Guacamole", "priceDeltaCents": 150 }
+      ]
+    },
+    {
+      "name": "Al Pastor Taco",
+      "category": "Tacos",
+      "basePriceCents": 350,
+      "modifiers": [
+        { "group": "topping", "name": "Extra Cheese", "priceDeltaCents": 75 },
+        { "group": "topping", "name": "Guacamole", "priceDeltaCents": 150 }
+      ]
+    },
+    {
+      "name": "Chicken Taco",
+      "category": "Tacos",
+      "basePriceCents": 325,
+      "modifiers": [
+        { "group": "topping", "name": "Extra Cheese", "priceDeltaCents": 75 },
+        { "group": "topping", "name": "Guacamole", "priceDeltaCents": 150 }
+      ]
+    },
+    {
+      "name": "Carne Asada Burrito",
+      "category": "Burritos",
+      "basePriceCents": 899,
+      "modifiers": [
+        { "group": "option", "name": "Add Rice & Beans", "priceDeltaCents": 0 },
+        { "group": "option", "name": "Add Guacamole", "priceDeltaCents": 150 }
+      ]
+    },
+    {
+      "name": "Bean & Cheese Burrito",
+      "category": "Burritos",
+      "basePriceCents": 699,
+      "modifiers": [
+        { "group": "option", "name": "Add Rice & Beans", "priceDeltaCents": 0 },
+        { "group": "option", "name": "Add Guacamole", "priceDeltaCents": 150 }
+      ]
+    },
+    {
+      "name": "Chips & Guac",
+      "category": "Sides",
+      "basePriceCents": 499
+    },
+    {
+      "name": "Loaded Nachos",
+      "category": "Sides",
+      "basePriceCents": 799,
+      "modifiers": [
+        { "group": "option", "name": "Add Chicken", "priceDeltaCents": 200 }
+      ]
+    },
+    {
+      "name": "Horchata",
+      "category": "Drinks",
+      "basePriceCents": 299
+    },
+    {
+      "name": "Jarritos",
+      "category": "Drinks",
+      "basePriceCents": 249,
+      "modifiers": [
+        { "group": "option", "name": "Mandarin", "priceDeltaCents": 0 },
+        { "group": "option", "name": "Tamarind", "priceDeltaCents": 0 },
+        { "group": "option", "name": "Fruit Punch", "priceDeltaCents": 0 }
+      ]
+    },
+    {
+      "name": "Churro",
+      "category": "Desserts",
+      "basePriceCents": 349
+    }
+  ]
+}
